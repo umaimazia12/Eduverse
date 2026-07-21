@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVerse AI — Learn Smarter with AI</title>
+<meta name="description" content="EduVerse AI is a premium AI-powered learning platform with an AI tutor, adaptive quizzes, live classes and real-time progress analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+:root{
+  --primary:#2563EB;
+  --secondary:#06B6D4;
+  --accent:#F59E0B;
+  --dark:#020617;
+  --dark-2:#0A1128;
+  --card:rgba(255,255,255,0.12);
+  --card-solid:#0F1830;
+  --border:rgba(255,255,255,0.25);
+  --glow:rgba(37,99,235,.45);
+  --text:#F1F5F9;
+  --text-soft:#9AA8C4;
+  --grad:linear-gradient(135deg,var(--primary),var(--secondary));
+  --grad-full:linear-gradient(115deg,var(--primary),var(--secondary) 55%,var(--accent));
+  --radius:24px;
+}
+html.light{
+  --dark:#F8FAFC;
+  --dark-2:#EFF4FB;
+  --card:rgba(255,255,255,0.65);
+  --card-solid:#FFFFFF;
+  --border:rgba(15,23,42,0.08);
+  --glow:rgba(37,99,235,.18);
+  --text:#0F172A;
+  --text-soft:#5B6B82;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  line-height:1.7;
+  letter-spacing:.3px;
+  overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+  position:relative;
+}
+h1,h2,h3,h4{font-weight:700; letter-spacing:.2px; line-height:1.15;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+ul{list-style:none;}
+.container{width:min(1220px,92%); margin:0 auto; position:relative; z-index:2;}
+section{padding:130px 0; position:relative;}
+.eyebrow{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.74rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--secondary); font-weight:700;
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;
+}
+.eyebrow::before{content:''; width:26px; height:2px; background:var(--accent); border-radius:2px;}
+.section-head{max-width:640px; margin-bottom:64px;}
+.section-head.center{margin-inline:auto; text-align:center;}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);}
+.section-head p{color:var(--text-soft); margin-top:16px; font-size:1.02rem;}
+
+/* ============ BACKDROP ============ */
+#particles-bg{position:fixed; inset:0; z-index:0; opacity:.5;}
+.aurora{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+.blob{
+  position:absolute; border-radius:50%; filter:blur(90px); opacity:.55;
+  animation:drift 22s ease-in-out infinite alternate;
+}
+.blob1{width:520px; height:520px; background:var(--primary); top:-160px; left:-120px; animation-duration:26s;}
+.blob2{width:460px; height:460px; background:var(--secondary); top:20%; right:-160px; animation-duration:32s; animation-delay:2s;}
+.blob3{width:420px; height:420px; background:var(--accent); bottom:-180px; left:35%; opacity:.3; animation-duration:28s; animation-delay:4s;}
+@keyframes drift{
+  0%{ transform:translate(0,0) scale(1);}
+  50%{ transform:translate(60px,40px) scale(1.12);}
+  100%{ transform:translate(-40px,-30px) scale(.95);}
+}
+.mouse-glow{
+  position:fixed; width:520px; height:520px; border-radius:50%; z-index:1; pointer-events:none;
+  background:radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  transform:translate(-50%,-50%);
+  transition:opacity .4s ease;
+  opacity:0;
+}
+
+/* ============ GLASS ============ */
+.glass{
+  background:var(--card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-radius:var(--radius);
+}
+
+/* ============ NAV ============ */
+header{position:fixed; top:0; left:0; right:0; z-index:200; padding:18px 0;}
+.nav-inner{
+  width:min(1220px,92%); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 24px; border-radius:100px;
+}
+.logo{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.2rem;}
+.logo .mark{
+  width:36px; height:36px; border-radius:11px; background:var(--grad);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.05rem;
+  box-shadow:0 0 22px var(--glow);
+}
+nav.links{display:flex; gap:30px; align-items:center;}
+nav.links a{font-size:.88rem; font-weight:500; color:var(--text-soft); position:relative; padding:4px 0;}
+nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--grad); transition:width .3s ease; border-radius:2px;}
+nav.links a:hover{color:var(--text);}
+nav.links a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.theme-toggle{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  color:var(--text); font-size:.95rem; transition:transform .4s ease;
+}
+.theme-toggle:hover{transform:rotate(25deg);}
+.burger{display:none; font-size:1.3rem; background:none; border:none; color:var(--text); cursor:pointer;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; gap:10px; padding:15px 32px;
+  border-radius:100px; font-weight:600; font-size:.95rem; cursor:pointer;
+  border:none; position:relative; overflow:hidden; white-space:nowrap;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease;
+}
+.btn-primary{background:var(--grad); color:#fff; box-shadow:0 16px 34px -12px var(--glow);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03); box-shadow:0 22px 42px -10px var(--glow);}
+.btn-glass{background:var(--card); border:1px solid var(--border); color:var(--text); backdrop-filter:blur(14px);}
+.btn-glass:hover{border-color:var(--secondary); color:var(--secondary); transform:translateY(-3px);}
+.btn-sm{padding:11px 22px; font-size:.82rem;}
+.btn .ripple{
+  position:absolute; border-radius:50%; background:rgba(255,255,255,.5);
+  transform:scale(0); animation:ripple .6s ease-out;
+  pointer-events:none;
+}
+@keyframes ripple{ to{ transform:scale(3); opacity:0;} }
+
+/* ============ HERO ============ */
+.hero{min-height:100vh; display:flex; align-items:center; padding-top:140px;}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center;}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4rem); margin:20px 0 22px;}
+.hero h1 .grad-text{background:var(--grad-full); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.typed-line{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.1rem,2vw,1.4rem); color:var(--secondary); margin-bottom:20px; min-height:1.6em;}
+.typed-cursor{color:var(--accent);}
+.hero p.lead{color:var(--text-soft); font-size:1.08rem; max-width:520px; margin-bottom:36px;}
+.hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:46px;}
+.hero-stats{display:flex; gap:38px; flex-wrap:wrap;}
+.hero-stats div strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:1.6rem; color:var(--secondary);}
+.hero-stats div span{font-size:.78rem; color:var(--text-soft);}
+
+.hero-illustration{position:relative; height:520px;}
+.hero-illustration .orb{
+  position:absolute; top:50%; left:50%; width:230px; height:230px; margin:-115px 0 0 -115px;
+  border-radius:50%; background:var(--grad-full); filter:blur(6px); opacity:.55;
+  animation:pulse-orb 4s ease-in-out infinite;
+}
+@keyframes pulse-orb{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.12);} }
+.float-card{
+  position:absolute; padding:18px 20px; display:flex; align-items:center; gap:14px;
+  animation:float 6s ease-in-out infinite;
+  box-shadow:0 25px 60px -20px rgba(0,0,0,.5);
+}
+.float-card i{font-size:1.4rem; color:#fff; width:44px; height:44px; border-radius:12px; background:var(--grad); display:flex; align-items:center; justify-content:center;}
+.float-card strong{display:block; font-size:.88rem;}
+.float-card span{font-size:.72rem; color:var(--text-soft);}
+@keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-16px);} }
+.fc1{top:4%; left:2%; animation-delay:.2s;}
+.fc2{top:10%; right:0%; animation-delay:1s;}
+.fc3{bottom:16%; left:-4%; animation-delay:1.6s;}
+.fc4{bottom:2%; right:8%; animation-delay:.8s;}
+
+/* ============ FEATURE / GLASS CARDS ============ */
+.features-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+.feature-card{
+  padding:32px 26px; position:relative; overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1), box-shadow .4s ease, border-color .4s ease;
+}
+.feature-card::before{
+  content:''; position:absolute; inset:-1px; border-radius:var(--radius); padding:1px;
+  background:var(--grad-full); opacity:0; transition:opacity .4s ease;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  pointer-events:none;
+}
+.feature-card:hover{transform:translateY(-10px) rotate(-1deg); box-shadow:0 30px 60px -25px var(--glow);}
+.feature-card:hover::before{opacity:1;}
+.feature-icon{
+  width:56px; height:56px; border-radius:16px; background:var(--grad);
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff;
+  margin-bottom:20px; box-shadow:0 12px 26px -10px var(--glow);
+  transition:transform .4s ease;
+}
+.feature-card:hover .feature-icon{transform:scale(1.12) rotate(6deg);}
+.feature-card h3{font-size:1.05rem; margin-bottom:10px;}
+.feature-card p{font-size:.88rem; color:var(--text-soft);}
+
+/* ============ COURSES ============ */
+.courses-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.course-card{overflow:hidden; transition:transform .4s ease, box-shadow .4s ease;}
+.course-card:hover{transform:translateY(-10px); box-shadow:0 30px 60px -22px var(--glow);}
+.course-thumb{height:160px; position:relative; display:flex; align-items:center; justify-content:center; font-size:2.6rem; color:#fff; overflow:hidden;}
+.thumb-1{background:linear-gradient(135deg,#2563EB,#06B6D4);}
+.thumb-2{background:linear-gradient(135deg,#7c3aed,#2563EB);}
+.thumb-3{background:linear-gradient(135deg,#F59E0B,#ef4444);}
+.course-level{position:absolute; top:14px; left:14px; background:rgba(255,255,255,.25); backdrop-filter:blur(6px); padding:5px 12px; border-radius:100px; font-size:.7rem; color:#fff; font-weight:600;}
+.course-body{padding:24px;}
+.course-body h3{font-size:1.05rem; margin-bottom:6px;}
+.course-teacher{font-size:.82rem; color:var(--text-soft); margin-bottom:12px;}
+.course-meta{display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:var(--text-soft); margin-bottom:16px;}
+.stars{color:var(--accent);}
+.course-footer{display:flex; justify-content:space-between; align-items:center; padding-top:16px; border-top:1px solid var(--border);}
+.price{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--secondary); font-size:1.15rem;}
+
+/* ============ DASHBOARD ============ */
+.dashboard-panel{padding:40px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px;}
+.dash-block{padding:24px; border-radius:18px; background:rgba(255,255,255,.04); border:1px solid var(--border);}
+.dash-block h4{font-size:.85rem; color:var(--text-soft); margin-bottom:18px; text-transform:uppercase; letter-spacing:.08em;}
+.circular-wrap{display:flex; align-items:center; gap:20px;}
+.circular{
+  width:110px; height:110px; border-radius:50%;
+  background:conic-gradient(var(--secondary) 0deg 302deg, rgba(255,255,255,.08) 302deg 360deg);
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.circular::before{content:''; position:absolute; inset:10px; border-radius:50%; background:var(--card-solid);}
+.circular span{position:relative; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.2rem;}
+.circular-legend strong{display:block; font-size:1.3rem;}
+.circular-legend span{font-size:.78rem; color:var(--text-soft);}
+.bars{display:flex; align-items:flex-end; gap:10px; height:120px;}
+.bars .bar{flex:1; border-radius:8px 8px 0 0; background:var(--grad); position:relative; animation:grow 1.4s ease;}
+@keyframes grow{ from{ transform:scaleY(0); transform-origin:bottom;} to{ transform:scaleY(1);} }
+.badges-row{display:flex; flex-wrap:wrap; gap:10px;}
+.badge-chip{padding:8px 14px; border-radius:100px; background:rgba(6,182,212,.12); color:var(--secondary); font-size:.78rem; display:flex; align-items:center; gap:6px; border:1px solid rgba(6,182,212,.25);}
+.ai-suggest{display:flex; gap:12px; align-items:flex-start; font-size:.85rem; color:var(--text-soft);}
+.ai-suggest i{color:var(--accent); margin-top:3px;}
+
+/* ============ TEACHERS ============ */
+.teachers-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+.teacher-card{
+  padding:2px; border-radius:var(--radius); position:relative; overflow:hidden;
+}
+.teacher-card::before{
+  content:''; position:absolute; inset:0; background:var(--grad-full); opacity:.5; transition:opacity .4s ease;
+}
+.teacher-card:hover::before{opacity:1;}
+.teacher-inner{
+  position:relative; z-index:1; margin:2px; border-radius:calc(var(--radius) - 2px);
+  background:var(--card-solid); padding:28px 22px; text-align:center;
+  transition:transform .4s ease;
+}
+.teacher-card:hover .teacher-inner{transform:scale(1.02);}
+.teacher-avatar{
+  width:84px; height:84px; border-radius:50%; margin:0 auto 16px; background:var(--grad);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:1.4rem;
+  transition:transform .4s ease;
+}
+.teacher-card:hover .teacher-avatar{transform:scale(1.1);}
+.teacher-inner h4{font-size:1rem; margin-bottom:4px;}
+.teacher-inner .role{font-size:.78rem; color:var(--secondary); margin-bottom:10px;}
+.teacher-inner .exp{font-size:.78rem; color:var(--text-soft); margin-bottom:14px;}
+.teacher-social{display:flex; justify-content:center; gap:10px;}
+.teacher-social a{width:32px; height:32px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.78rem; transition:all .3s ease;}
+.teacher-social a:hover{background:var(--grad); color:#fff; border-color:transparent;}
+
+/* ============ TESTIMONIALS ============ */
+.testi-slider{position:relative; max-width:720px; margin:0 auto; min-height:260px;}
+.testi-slide{
+  position:absolute; inset:0; padding:38px; text-align:center;
+  opacity:0; transform:translateX(30px); transition:opacity .6s ease, transform .6s ease; pointer-events:none;
+}
+.testi-slide.active{opacity:1; transform:translateX(0); pointer-events:auto; position:relative;}
+.testi-slide i.fa-quote-left{color:var(--secondary); font-size:1.6rem; opacity:.6;}
+.testi-slide p{font-size:1.02rem; color:var(--text-soft); margin:18px 0 24px;}
+.testi-person{display:flex; align-items:center; justify-content:center; gap:12px;}
+.testi-avatar{width:48px; height:48px; border-radius:50%; background:var(--grad); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;}
+.testi-person strong{display:block; font-size:.92rem;}
+.testi-person span{font-size:.78rem; color:var(--text-soft);}
+.testi-dots{display:flex; justify-content:center; gap:8px; margin-top:26px;}
+.testi-dots span{width:9px; height:9px; border-radius:50%; background:var(--border); cursor:pointer; transition:background .3s ease, transform .3s ease;}
+.testi-dots span.active{background:var(--grad); width:24px; border-radius:6px;}
+
+/* ============ PRICING ============ */
+.pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:stretch;}
+.price-card{padding:38px 30px; display:flex; flex-direction:column; position:relative; transition:transform .4s ease;}
+.price-card:hover{transform:translateY(-10px);}
+.price-card.featured{position:relative; transform:scale(1.05); z-index:1; margin-top:16px;}
+.price-card.featured::before{
+  content:''; position:absolute; inset:-2px; border-radius:var(--radius);
+  background:conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  animation:rotate-border 4s linear infinite; z-index:-1;
+}
+.price-card.featured::after{
+  content:''; position:absolute; inset:2px; border-radius:calc(var(--radius) - 2px); background:var(--card-solid); z-index:-1;
+}
+@keyframes rotate-border{ to{ transform:rotate(360deg);} }
+.price-card.featured:hover{transform:scale(1.05) translateY(-10px);}
+.featured-badge{position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--accent); color:#1E293B; font-size:.7rem; font-weight:700; padding:6px 16px; border-radius:100px; letter-spacing:.05em;}
+.plan-name{font-size:.85rem; font-weight:600; color:var(--text-soft); text-transform:uppercase; letter-spacing:.08em;}
+.plan-price{font-family:'Space Grotesk',sans-serif; font-size:2.5rem; margin:14px 0 4px;}
+.plan-price span{font-size:.9rem; font-weight:400; color:var(--text-soft);}
+.plan-desc{font-size:.85rem; color:var(--text-soft); margin-bottom:26px;}
+.plan-features{display:flex; flex-direction:column; gap:12px; margin-bottom:30px; flex:1;}
+.plan-features li{font-size:.88rem; display:flex; gap:10px; align-items:flex-start;}
+.plan-features i{color:var(--secondary); margin-top:3px;}
+.price-card .btn{width:100%; justify-content:center;}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:800px; margin:0 auto;}
+.faq-item{margin-bottom:16px; overflow:hidden;}
+.faq-q{display:flex; justify-content:space-between; align-items:center; padding:22px 26px; cursor:pointer; font-weight:600; font-size:.98rem;}
+.faq-q i{transition:transform .3s ease; color:var(--secondary);}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease; padding:0 26px; color:var(--text-soft); font-size:.9rem;}
+.faq-item.open .faq-a{max-height:200px; padding:0 26px 22px;}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:center;}
+.contact-illustration{padding:40px; text-align:center;}
+.contact-illustration .big-icon{
+  width:130px; height:130px; border-radius:34px; background:var(--grad); margin:0 auto 26px;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:2.6rem;
+  box-shadow:0 25px 55px -18px var(--glow); animation:float 5s ease-in-out infinite;
+}
+.contact-illustration h3{font-size:1.2rem; margin-bottom:10px;}
+.contact-illustration p{color:var(--text-soft); font-size:.9rem;}
+form.contact-form{padding:40px;}
+.field{position:relative; margin-bottom:26px;}
+.field input, .field textarea{
+  width:100%; padding:16px 18px; border-radius:14px; border:1px solid var(--border);
+  background:rgba(255,255,255,.04); color:var(--text); font-family:inherit; font-size:.92rem;
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.field textarea{resize:vertical; min-height:120px;}
+.field label{
+  position:absolute; left:18px; top:16px; font-size:.92rem; color:var(--text-soft);
+  pointer-events:none; transition:all .25s ease; background:transparent; padding:0 4px;
+}
+.field input:focus, .field textarea:focus{outline:none; border-color:var(--secondary); box-shadow:0 0 0 4px rgba(6,182,212,.15);}
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label{
+  top:-10px; font-size:.72rem; color:var(--secondary); background:var(--card-solid);
+}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+
+/* ============ FOOTER ============ */
+footer{padding:70px 0 30px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px;}
+.footer-brand p{color:var(--text-soft); font-size:.88rem; margin:16px 0 20px; max-width:280px;}
+.social-row{display:flex; gap:10px;}
+.social-row a{width:38px; height:38px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.85rem; transition:all .3s ease;}
+.social-row a:hover{background:var(--grad); color:#fff; border-color:transparent; transform:translateY(-3px);}
+.footer-col h4{font-size:.9rem; margin-bottom:18px;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:.86rem; color:var(--text-soft); transition:color .3s ease;}
+.footer-col a:hover{color:var(--secondary);}
+.footer-bottom{border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.8rem; color:var(--text-soft);}
+
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--grad); border-radius:10px;}
+
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+@media (max-width:1050px){
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .courses-grid, .pricing-grid{grid-template-columns:repeat(2,1fr);}
+  .teachers-grid{grid-template-columns:repeat(2,1fr);}
+  .dashboard-panel{grid-template-columns:1fr; }
+  .hero-grid, .contact-grid{grid-template-columns:1fr;}
+  .hero-illustration{height:380px; margin-top:20px;}
+}
+@media (max-width:720px){
+  nav.links{display:none;}
+  .burger{display:block;}
+  .features-grid, .courses-grid, .pricing-grid, .teachers-grid, .footer-grid{grid-template-columns:1fr;}
+  .price-card.featured{transform:scale(1);}
+  section{padding:90px 0;}
+  .form-row{grid-template-columns:1fr;}
+  .float-card{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
+<div id="particles-bg"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
+
+<header>
+  <div class="nav-inner glass">
+    <div class="logo"><span class="mark"><i class="fa-solid fa-brain"></i></span>EduVerse AI</div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#features">AI Features</a>
+      <a href="#courses">Courses</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fa-solid fa-sun"></i></button>
+      <a href="#pricing" class="btn btn-primary btn-sm">Start Learning</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div data-aos="fade-right">
+      <span class="eyebrow">Premium AI Learning Platform</span>
+      <div class="typed-line"><span id="typed"></span></div>
+      <h1>Learn Smarter <span class="grad-text">with AI</span></h1>
+      <p class="lead">A learning universe that adapts to you — an AI tutor, adaptive quizzes and live classes, built around a real-time picture of how you learn.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary" data-ripple>Start Learning <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#features" class="btn btn-glass" data-ripple><i class="fa-solid fa-circle-play"></i> Watch Demo</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong class="counter" data-target="120">0</strong><span>K+ Active learners</span></div>
+        <div><strong class="counter" data-target="49" data-decimal="10">0</strong><span>Average rating</span></div>
+        <div><strong class="counter" data-target="860">0</strong><span>AI-guided courses</span></div>
+      </div>
+    </div>
+
+    <div class="hero-illustration" data-aos="fade-left" data-aos-delay="150">
+      <div class="orb"></div>
+      <div class="float-card glass fc1" data-tilt data-tilt-max="12"><i class="fa-solid fa-robot"></i><div><strong>AI Tutor</strong><span>Online now</span></div></div>
+      <div class="float-card glass fc2" data-tilt data-tilt-max="12"><i class="fa-solid fa-chart-line"></i><div><strong>Progress</strong><span>+18% this week</span></div></div>
+      <div class="float-card glass fc3" data-tilt data-tilt-max="12"><i class="fa-solid fa-certificate"></i><div><strong>Certificate</strong><span>Ready to claim</span></div></div>
+      <div class="float-card glass fc4" data-tilt data-tilt-max="12"><i class="fa-solid fa-book-open"></i><div><strong>New Lesson</strong><span>Neural Networks 101</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">AI Features</span>
+      <h2>Every feature learns along with you</h2>
+      <p>Glass-panelled tools working quietly in the background from your first quiz to your final certificate.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="0"><div class="feature-icon"><i class="fa-solid fa-robot"></i></div><h3>AI Tutor</h3><p>A tutor that explains things your way, any time you're stuck.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="80"><div class="feature-icon"><i class="fa-solid fa-pen-ruler"></i></div><h3>Homework Helper</h3><p>Step-by-step guidance on tough problems, never just the answer.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="160"><div class="feature-icon"><i class="fa-solid fa-microphone"></i></div><h3>Voice Assistant</h3><p>Ask out loud mid-lesson and keep your hands free for notes.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="240"><div class="feature-icon"><i class="fa-solid fa-list-check"></i></div><h3>AI Quiz</h3><p>Turn any lesson into a quiz sized to what you need to review.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="0"><div class="feature-icon"><i class="fa-solid fa-chart-simple"></i></div><h3>Progress Tracking</h3><p>See strengths and gaps mapped out clearly, updated live.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="80"><div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Recommendations</h3><p>Discover the next skill worth learning based on your pace.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="160"><div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div><h3>Learning Analytics</h3><p>A weekly breakdown of exactly where your time went.</p></div>
+      <div class="feature-card glass" data-tilt data-aos="fade-up" data-aos-delay="240"><div class="feature-icon"><i class="fa-solid fa-note-sticky"></i></div><h3>Smart Notes</h3><p>Auto-organized notes pulled straight from every lesson.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Popular Courses</span>
+      <h2>Start with a path learners love</h2>
+      <p>Every course pairs video lessons with an AI tutor that adjusts as you go.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card glass" data-aos="zoom-in" data-aos-delay="0">
+        <div class="course-thumb thumb-1"><i class="fa-solid fa-square-root-variable"></i><span class="course-level">Beginner</span></div>
+        <div class="course-body">
+          <h3>Applied Mathematics with AI Tutoring</h3>
+          <div class="course-teacher"><i class="fa-regular fa-user"></i> Dr. Naveed Ahmed</div>
+          <div class="course-meta">
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.8 · 3.2k students</span>
+          </div>
+          <div class="course-footer"><span class="price">$29/mo</span><a href="#pricing" class="btn btn-glass btn-sm">Enroll</a></div>
+        </div>
+      </div>
+      <div class="course-card glass" data-aos="zoom-in" data-aos-delay="120">
+        <div class="course-thumb thumb-2"><i class="fa-solid fa-code"></i><span class="course-level">Intermediate</span></div>
+        <div class="course-body">
+          <h3>Full-Stack Development Bootcamp</h3>
+          <div class="course-teacher"><i class="fa-regular fa-user"></i> Hina Sheikh</div>
+          <div class="course-meta">
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 5.0 · 5.1k students</span>
+          </div>
+          <div class="course-footer"><span class="price">$49/mo</span><a href="#pricing" class="btn btn-glass btn-sm">Enroll</a></div>
+        </div>
+      </div>
+      <div class="course-card glass" data-aos="zoom-in" data-aos-delay="240">
+        <div class="course-thumb thumb-3"><i class="fa-solid fa-language"></i><span class="course-level">All levels</span></div>
+        <div class="course-body">
+          <h3>Conversational English with Voice AI</h3>
+          <div class="course-teacher"><i class="fa-regular fa-user"></i> James Carter</div>
+          <div class="course-meta">
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.7 · 2.4k students</span>
+          </div>
+          <div class="course-footer"><span class="price">$25/mo</span><a href="#pricing" class="btn btn-glass btn-sm">Enroll</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Learning Dashboard</span>
+      <h2>Your progress, mapped in real time</h2>
+      <p>Every session updates a live picture of what you've mastered and what's next.</p>
+    </div>
+    <div class="dashboard-panel glass" data-aos="fade-up">
+      <div class="dash-block">
+        <h4>Course Completion</h4>
+        <div class="circular-wrap">
+          <div class="circular"><span>84%</span></div>
+          <div class="circular-legend"><strong>21/25</strong><span>Modules completed</span></div>
+        </div>
+      </div>
+      <div class="dash-block">
+        <h4>Weekly Activity</h4>
+        <div class="bars">
+          <div class="bar" style="height:40%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:90%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:100%"></div>
+          <div class="bar" style="height:55%"></div>
+        </div>
+      </div>
+      <div class="dash-block">
+        <h4>Achievements</h4>
+        <div class="badges-row">
+          <span class="badge-chip"><i class="fa-solid fa-medal"></i> 7-day streak</span>
+          <span class="badge-chip"><i class="fa-solid fa-trophy"></i> Quiz master</span>
+          <span class="badge-chip"><i class="fa-solid fa-certificate"></i> 3 certificates</span>
+        </div>
+        <h4 style="margin-top:22px;">AI Suggestion</h4>
+        <div class="ai-suggest"><i class="fa-solid fa-lightbulb"></i><span>Revisit "Probability Basics" — your quiz accuracy there dipped to 62% this week.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Teacher Profiles</span>
+      <h2>Learn from educators who show up</h2>
+    </div>
+    <div class="teachers-grid">
+      <div class="teacher-card" data-aos="flip-up" data-aos-delay="0">
+        <div class="teacher-inner">
+          <div class="teacher-avatar">NA</div>
+          <h4>Dr. Naveed Ahmed</h4>
+          <div class="role">Mathematics</div>
+          <div class="exp">12 years experience</div>
+          <div class="teacher-social"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a></div>
+        </div>
+      </div>
+      <div class="teacher-card" data-aos="flip-up" data-aos-delay="100">
+        <div class="teacher-inner">
+          <div class="teacher-avatar">HS</div>
+          <h4>Hina Sheikh</h4>
+          <div class="role">Full-Stack Development</div>
+          <div class="exp">9 years experience</div>
+          <div class="teacher-social"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-github"></i></a></div>
+        </div>
+      </div>
+      <div class="teacher-card" data-aos="flip-up" data-aos-delay="200">
+        <div class="teacher-inner">
+          <div class="teacher-avatar">JC</div>
+          <h4>James Carter</h4>
+          <div class="role">English & Communication</div>
+          <div class="exp">7 years experience</div>
+          <div class="teacher-social"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a></div>
+        </div>
+      </div>
+      <div class="teacher-card" data-aos="flip-up" data-aos-delay="300">
+        <div class="teacher-inner">
+          <div class="teacher-avatar">SR</div>
+          <h4>Sana Raza</h4>
+          <div class="role">Data Science</div>
+          <div class="exp">10 years experience</div>
+          <div class="teacher-social"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-github"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Student Testimonials</span>
+      <h2>Learners are getting unstuck faster</h2>
+    </div>
+    <div class="testi-slider glass" data-aos="fade-up">
+      <div class="testi-slide active">
+        <i class="fa-solid fa-quote-left"></i>
+        <p>The AI tutor caught exactly where I kept losing marks in calculus and drilled just that. My grades moved in three weeks.</p>
+        <div class="testi-person"><div class="testi-avatar">AK</div><div><strong>Ayesha Khan</strong><span>Grade 11 Student</span></div></div>
+      </div>
+      <div class="testi-slide">
+        <i class="fa-solid fa-quote-left"></i>
+        <p>As a teacher, the dashboard tells me who's actually stuck before test day, not after. It's changed how I plan lessons.</p>
+        <div class="testi-person"><div class="testi-avatar">RM</div><div><strong>Rehan Malik</strong><span>High School Teacher</span></div></div>
+      </div>
+      <div class="testi-slide">
+        <i class="fa-solid fa-quote-left"></i>
+        <p>I'm learning to code at 34 with a full-time job. Live classes plus the homework helper make the late nights actually work.</p>
+        <div class="testi-person"><div class="testi-avatar">SP</div><div><strong>Sara Patel</strong><span>Lifelong Learner</span></div></div>
+      </div>
+    </div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Pricing Plans</span>
+      <h2>Pick a plan that grows with you</h2>
+      <p>Switch or cancel anytime. Every plan includes the AI study assistant.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card glass" data-aos="fade-up" data-aos-delay="0">
+        <span class="plan-name">Starter</span>
+        <div class="plan-price">$0 <span>/ month</span></div>
+        <p class="plan-desc">For learners testing the waters.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> 3 courses at a time</li>
+          <li><i class="fa-solid fa-check"></i> AI quiz generator</li>
+          <li><i class="fa-solid fa-check"></i> Community access</li>
+        </ul>
+        <a href="#contact" class="btn btn-glass">Get Started</a>
+      </div>
+      <div class="price-card featured" data-aos="fade-up" data-aos-delay="100">
+        <span class="featured-badge">Most Popular</span>
+        <span class="plan-name">Pro Learner</span>
+        <div class="plan-price">$19 <span>/ month</span></div>
+        <p class="plan-desc">For learners who want the full AI tutor.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Unlimited courses</li>
+          <li><i class="fa-solid fa-check"></i> AI tutor & homework helper</li>
+          <li><i class="fa-solid fa-check"></i> Progress tracking & certificates</li>
+          <li><i class="fa-solid fa-check"></i> Live classes twice weekly</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Start Pro Trial</a>
+      </div>
+      <div class="price-card glass" data-aos="fade-up" data-aos-delay="200">
+        <span class="plan-name">Institution</span>
+        <div class="plan-price">Custom</div>
+        <p class="plan-desc">For schools and teams at any size.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Teacher dashboards</li>
+          <li><i class="fa-solid fa-check"></i> Bulk certificates</li>
+          <li><i class="fa-solid fa-check"></i> Dedicated onboarding</li>
+        </ul>
+        <a href="#contact" class="btn btn-glass">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item glass open">
+        <div class="faq-q">How does the AI tutor personalize my path? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">It tracks quiz results, time spent per topic, and where you re-watch lessons, then reorders upcoming material to spend more time where you need it.</div>
+      </div>
+      <div class="faq-item glass">
+        <div class="faq-q">Can I switch between self-paced and live classes? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Yes — every course includes self-paced lessons, and Pro and Institution plans add scheduled live classes you can join or watch back later.</div>
+      </div>
+      <div class="faq-item glass">
+        <div class="faq-q">Are certificates recognized outside the platform? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Certificates are verified and accepted by our 200+ partner schools and listed employers, with a shareable verification link.</div>
+      </div>
+      <div class="faq-item glass">
+        <div class="faq-q">Can teachers create their own courses? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">Yes, teacher accounts include course-building tools, an AI quiz generator, and a dashboard to track every student's progress.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-illustration glass" data-aos="fade-right">
+      <div class="big-icon"><i class="fa-solid fa-headset"></i></div>
+      <h3>Let's talk learning</h3>
+      <p>Questions about a course, a plan, or bringing EduVerse AI to your school? Send a message — a real person replies within one business day.</p>
+    </div>
+    <form class="contact-form glass" data-aos="fade-left" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formMsg').style.display='block';">
+      <div class="form-row">
+        <div class="field"><input type="text" placeholder=" " required><label>Full name</label></div>
+        <div class="field"><input type="email" placeholder=" " required><label>Email address</label></div>
+      </div>
+      <div class="field"><input type="text" placeholder=" " required><label>Subject</label></div>
+      <div class="field"><textarea placeholder=" " required></textarea><label>Message</label></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" data-ripple>Send Message</button>
+      <p id="formMsg" style="display:none; margin-top:14px; font-size:.85rem; color:var(--secondary); text-align:center;">Thanks — your message has been noted.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="mark"><i class="fa-solid fa-brain"></i></span>EduVerse AI</div>
+        <p>A learning platform that adapts to you — AI tutoring, live classes and a path that reshapes itself as you grow.</p>
+        <div class="social-row">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul><li><a href="#features">AI Features</a></li><li><a href="#courses">Courses</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="#teachers">Teachers</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Accessibility</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EduVerse AI. All rights reserved.</span>
+      <span>Education is the passport to the future, and AI makes that journey smarter.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.16/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+<script>
+  // AOS
+  if(window.AOS){ AOS.init({ duration:800, once:true, offset:60 }); }
+
+  // Particles background
+  if(window.particlesJS){
+    particlesJS('particles-bg', {
+      particles:{
+        number:{ value:60, density:{ enable:true, value_area:900 } },
+        color:{ value:['#2563EB','#06B6D4','#F59E0B'] },
+        shape:{ type:'circle' },
+        opacity:{ value:.4, random:true },
+        size:{ value:2.5, random:true },
+        line_linked:{ enable:true, distance:130, color:'#2563EB', opacity:.2, width:1 },
+        move:{ enable:true, speed:1.1, out_mode:'out' }
+      },
+      interactivity:{
+        detect_on:'canvas',
+        events:{ onhover:{ enable:true, mode:'grab' }, onclick:{ enable:true, mode:'push' }, resize:true },
+        modes:{ grab:{ distance:140, line_linked:{ opacity:.4 } }, push:{ particles_nb:3 } }
+      },
+      retina_detect:true
+    });
+  }
+
+  // Typed.js
+  if(window.Typed){
+    new Typed('#typed', {
+      strings:['AI Tutor.','Homework Helper.','AI Quiz Generator.','Progress Tracking.','Live Classes.'],
+      typeSpeed:45, backSpeed:30, backDelay:1400, loop:true,
+      cursorChar:'|'
+    });
+  }
+
+  // Vanilla Tilt
+  if(window.VanillaTilt){
+    VanillaTilt.init(document.querySelectorAll('[data-tilt]'), { max:10, speed:400, glare:true, 'max-glare':.15 });
+  }
+
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const counterIO = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const decimal = el.dataset.decimal ? parseFloat(el.dataset.decimal) : null;
+        let cur = 0;
+        const step = target/60;
+        const tick = ()=>{
+          cur += step;
+          if(cur >= target){ el.textContent = decimal ? (target/10).toFixed(1) : target; return; }
+          el.textContent = decimal ? (cur/10).toFixed(1) : Math.floor(cur);
+          requestAnimationFrame(tick);
+        };
+        tick();
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold:.6 });
+  counters.forEach(c=>counterIO.observe(c));
+
+  // Theme toggle (session only — no persistent storage)
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  themeToggle.addEventListener('click', ()=>{
+    root.classList.toggle('light');
+    const icon = themeToggle.querySelector('i');
+    icon.className = root.classList.contains('light') ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  });
+
+  // Mouse follow glow
+  const glow = document.getElementById('mouseGlow');
+  document.addEventListener('mousemove', e=>{
+    glow.style.opacity = 1;
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+  document.addEventListener('mouseleave', ()=> glow.style.opacity = 0);
+
+  // Button ripple
+  document.querySelectorAll('[data-ripple]').forEach(btn=>{
+    btn.addEventListener('click', function(e){
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size+'px';
+      ripple.style.left = (e.clientX - rect.left - size/2)+'px';
+      ripple.style.top = (e.clientY - rect.top - size/2)+'px';
+      this.appendChild(ripple);
+      setTimeout(()=>ripple.remove(), 650);
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Testimonial slider
+  const slides = document.querySelectorAll('.testi-slide');
+  const dotsWrap = document.getElementById('testiDots');
+  slides.forEach((_,i)=>{
+    const dot = document.createElement('span');
+    if(i===0) dot.classList.add('active');
+    dot.addEventListener('click', ()=>showSlide(i));
+    dotsWrap.appendChild(dot);
+  });
+  let testiIndex = 0;
+  function showSlide(i){
+    slides.forEach(s=>s.classList.remove('active'));
+    dotsWrap.querySelectorAll('span').forEach(d=>d.classList.remove('active'));
+    slides[i].classList.add('active');
+    dotsWrap.children[i].classList.add('active');
+    testiIndex = i;
+  }
+  setInterval(()=> showSlide((testiIndex+1) % slides.length), 5000);
+
+  // Mobile burger
+  const burger = document.getElementById('burger');
+  const navLinks = document.querySelector('nav.links');
+  burger.addEventListener('click', ()=>{
+    const shown = navLinks.style.display === 'flex';
+    navLinks.style.display = shown ? 'none' : 'flex';
+    Object.assign(navLinks.style, {
+      flexDirection:'column', position:'absolute', top:'64px', right:'4%',
+      background:'var(--card-solid)', padding:'16px 22px', borderRadius:'16px',
+      boxShadow:'0 20px 40px -15px rgba(0,0,0,.5)', border:'1px solid var(--border)'
+    });
+  });
+</script>
+</body>
+</html>
